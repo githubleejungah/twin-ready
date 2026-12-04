@@ -1,0 +1,29 @@
+// 흐름 1. 몰림 · 장애 때 보장 (docs/flows.md 1절, A6 · A9, ADR-0004)
+title 몰리는 순간 · 장애 때 보장 — 넘기기는 1번, 되돌리기는 승인
+direction down
+
+start [shape: oval, label: "사람이 몰림 또는 주 리전 장애", icon: zap, color: red]
+sec [label: "기본 보안(항상 켜짐) + 고른 보안 강화: 진짜 손님과 공격 구분", icon: shield, color: blue]
+local [label: "같은 리전 대기 묶음에서 GPU 배정", icon: cpu, color: orange]
+enough [shape: diamond, label: "충분한가?"]
+ok [shape: oval, label: "서비스 계속 (끝)", icon: check, color: green]
+loc [shape: diamond, label: "데이터 위치가 '국내만'인가?"]
+move [label: "다른 리전 대기 묶음으로 1번 넘김(미리 동의한 범위 · 자동) + 즉시 알림. 보안 설정은 미리 같게 복제", icon: repeat, color: orange]
+enough2 [shape: diamond, label: "충분한가?"]
+grade [label: "보장 등급 순 배정 + 못 받은 몫 보장료를 크레딧으로 반환", icon: list, color: gray]
+end1 [shape: oval, label: "더 찾지 않음 (끝)", color: black]
+recover [shape: diamond, label: "원래 리전 회복 · 고객이 되돌리기 승인?"]
+back [shape: oval, label: "원래 리전으로 되돌림 (끝)", icon: rotate-ccw, color: green]
+stay [shape: oval, label: "넘긴 리전에서 사용 요금으로 계속 (승인 전까지)", color: gray]
+
+start > sec > local > enough
+enough > ok: 예
+enough > loc: 아니오
+loc > grade: 예
+loc > move: 아니오(한일 · 일본만)
+move > enough2
+enough2 > recover: 예
+enough2 > grade: 아니오
+grade > end1
+recover > back: 예
+recover > stay: 아니오

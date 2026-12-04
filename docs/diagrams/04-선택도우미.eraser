@@ -1,0 +1,37 @@
+// 흐름 4. 선택 도우미 — 이해한 동의 (docs/flows.md 4절, AC-50~54)
+title 선택 도우미 — 추천은 제안, 고르는 것은 고객
+direction down
+
+q [label: "질문 3개: 국내 공공기관? · 해외 고객 · 결제? · 한국 밖 몰림 시간대?", icon: help-circle, color: gray]
+all [shape: diamond, label: "3개 모두 답했나?"]
+remain [shape: oval, label: "추천 숨김 · 남은 질문 수 표시", color: gray]
+pub [shape: diamond, label: "공공기관인가?"]
+fixed [shape: oval, label: "국내만 고정 · 다른 선택 끔 (끝)", icon: lock, color: blue]
+abroad [shape: diamond, label: "해외 고객 · 결제 또는 한국 밖 시간대가 있나?"]
+recKJ [label: "추천: 한일 + 이유 1문장", color: green]
+recK [label: "추천: 국내만 + 이유 1문장", color: green]
+pick [shape: diamond, label: "고객이 추천과 다른 위치를 골랐나?"]
+warn [label: "놓치면 생기는 일 1줄(이행률 차이 %p · 장애 1시간 손실 차이) → 고객 선택을 따름", icon: alert-triangle, color: orange]
+abroadPick [shape: diamond, label: "한일 · 일본만을 골랐나?"]
+law [label: "국외 이전 근거(고지 · 동의 등) 확인 칸", icon: file-text, color: blue]
+chk [shape: diamond, label: "체크했나?"]
+startK [shape: oval, label: "국내만으로 시작 · 나중에 바꿀 수 있음 안내 (끝)", color: gray]
+done [shape: oval, label: "선택 확정 (끝)", icon: check, color: green]
+
+q > all
+all > remain: 아니오
+all > pub: 예
+pub > fixed: 예
+pub > abroad: 아니오
+abroad > recKJ: 예
+abroad > recK: 아니오
+recKJ > pick
+recK > pick
+pick > warn: 예
+pick > abroadPick: 아니오
+warn > abroadPick
+abroadPick > law: 예
+abroadPick > done: 아니오
+law > chk
+chk > done: 예
+chk > startK: 아니오

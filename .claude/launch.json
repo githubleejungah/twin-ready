@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "peak-ready-cloud", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8810", "--directory", "site"], "port": 8810 }
+  ]
+}

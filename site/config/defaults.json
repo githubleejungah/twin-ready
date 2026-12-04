@@ -1,0 +1,95 @@
+{
+  "version": "1판 2026-12-04",
+  "hours": 720,
+  "input": {
+    "poolGpus": 8,
+    "customers": 4,
+    "price": 4.0,
+    "costRatio": 0.7,
+    "resaleRatio": 0.7,
+    "resaleUtil": 0.9,
+    "fee": 2000,
+    "creditCostRatio": 0.7,
+    "overlapProb": 0.1,
+    "otherRegionSpare": 4,
+    "hyperPrice": 6.88,
+    "fx": 1400,
+    "coldFulfill": 0.5,
+    "needGpus": 8,
+    "peakHours": 4,
+    "revenuePerHour": 200000000,
+    "location": "국내만",
+    "publicSector": false,
+    "securityPicks": []
+  },
+  "badges": {
+    "poolGpus": "가정",
+    "customers": "가정",
+    "price": "가정",
+    "costRatio": "공개 자료 역산 — 지원 회사 CFO '직접비 기준 이익률 약 30%'(2026-11 실적 발표 기사)",
+    "resaleRatio": "가정",
+    "resaleUtil": "가정",
+    "fee": "가정",
+    "creditCostRatio": "가정",
+    "overlapProb": "가정",
+    "otherRegionSpare": "가정",
+    "hyperPrice": "공개 자료 — 대형 CSP H100 8장 인스턴스 $55.04/시간 ÷ 8(가격 비교 자료, 2026)",
+    "fx": "가정",
+    "coldFulfill": "가정",
+    "needGpus": "가정(시나리오)",
+    "peakHours": "가정(시나리오)",
+    "revenuePerHour": "가정(시나리오)"
+  },
+  "labels": {
+    "poolGpus": ["대기 묶음 GPU", "장"],
+    "customers": ["공유 고객 수", "곳"],
+    "price": ["지원 회사 GPU 1장 1시간 단가", "$"],
+    "costRatio": ["원가 비율", "비율"],
+    "resaleRatio": ["평소 되팔기 단가 비율", "비율"],
+    "resaleUtil": ["평소 되팔림 비율", "비율"],
+    "fee": ["보장료(고객 1곳 · 월)", "$"],
+    "creditCostRatio": ["크레딧 사용 원가 비율", "비율"],
+    "overlapProb": ["동시 몰림 확률", "비율"],
+    "otherRegionSpare": ["다른 리전 넘겨받을 여유", "장"],
+    "hyperPrice": ["대형 CSP GPU 1장 1시간", "$"],
+    "fx": ["환율", "원/$"],
+    "coldFulfill": ["'확보 없음' 방식 보장 이행률", "비율"],
+    "needGpus": ["고객 1곳 몰림 때 필요 GPU", "장"],
+    "peakHours": ["고객 1곳 몰림 시간(월)", "시간"],
+    "revenuePerHour": ["고객 시간당 매출", "원"]
+  },
+  "ratioKeys": ["costRatio", "resaleRatio", "resaleUtil", "creditCostRatio", "overlapProb", "coldFulfill"],
+  "scenarios": [
+    { "id": "ticket", "name": "티켓팅", "desc": "예매 오픈 1시간에 몰림 · 매크로 봇", "needGpus": 8, "peakHours": 4, "revenuePerHour": 200000000, "location": "국내만" },
+    { "id": "commerce", "name": "라이브커머스", "desc": "방송 시간대 몰림 + 결제", "needGpus": 4, "peakHours": 20, "revenuePerHour": 30000000, "location": "국내만" },
+    { "id": "vconcert", "name": "버추얼 아이돌 콘서트", "desc": "예매 + 해외 팬 결제 + AI 캐릭터 GPU", "needGpus": 8, "peakHours": 6, "revenuePerHour": 100000000, "location": "한일" }
+  ],
+  "locations": ["국내만", "한일", "일본만"],
+  "security": {
+    "source": "지원 회사 공식 요금 페이지(한국 리전, VAT 별도), 2026-12-04 확인",
+    "scale": { "servers": 10, "ips": 3, "days": 30, "captchaCalls": 1000000, "keys": 20 },
+    "base": ["Basic Security", "DDoS 방어 Basic", "서버 침입 탐지 Basic", "보안 규정 점검(Security Compliance)", "보안 권고(Security Advisor)"],
+    "menu": [
+      { "id": "ddos", "name": "접속 폭주 공격 막기", "product": "DDoS Guard Managed + 월간보고서", "unit": "존 10,000원/일 · IP 1~3개 6,670원/일/개 · 월간보고서 45,000원/월", "zonePerDay": 10000, "ipPerDay": 6670, "monthlyReport": 45000 },
+      { "id": "waf", "name": "웹 공격 · 매크로 봇 막기", "product": "WEB Firewall Managed 1대(2Core/8GB)", "unit": "라이선스 230원/시간 + 운영대행 · 관제 200원/시간", "perHour": 430 },
+      { "id": "captcha", "name": "매크로 확인", "product": "CAPTCHA 100만 회", "unit": "0.1원/호출", "perCall": 0.1 },
+      { "id": "ids", "name": "서버 침입 탐지", "product": "IDS Managed", "unit": "97원/시간/인스턴스", "perHourPerServer": 97 },
+      { "id": "vaccine", "name": "악성코드 백신", "product": "Vaccine(국내 · 해외 백신 엔진 선택)", "unit": "27,000원/에이전트/월", "perServerMonth": 27000 },
+      { "id": "kms", "name": "비밀키 금고", "product": "Secure Key Manager 키 20개", "unit": "1,000원/키/월(API 2만 회/월 무료)", "perKeyMonth": 1000 },
+      { "id": "siem", "name": "통합 관제", "product": "SIEM 라이선스", "unit": "500,000원/월", "perMonth": 500000 }
+    ],
+    "bundles": [
+      { "id": "peakday", "name": "몰리는 날 대비", "picks": ["ddos", "waf", "captcha"] },
+      { "id": "watch", "name": "상시 관제", "picks": ["siem", "ids", "vaccine"] }
+    ]
+  },
+  "signals": {
+    "breakEvenWarnExtra": 2,
+    "utilGapPass": 0.10,
+    "savingPass": 0.5,
+    "savingWarn": 0.3,
+    "fulfillPass": 0.95,
+    "fulfillWarn": 0.9
+  },
+  "limits": { "maxCustomers": 50 }
+}

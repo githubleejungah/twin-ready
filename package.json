@@ -1,0 +1,12 @@
+{
+  "name": "peak-ready-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "dump": "node tools/dump.mjs",
+    "verify": "python -I tools/verify.py",
+    "xlsx": "python -I tools/make_xlsx.py",
+    "check": "node tools/check-names.mjs"
+  }
+}
