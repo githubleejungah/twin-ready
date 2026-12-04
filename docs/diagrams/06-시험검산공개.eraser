@@ -5,7 +5,7 @@ direction right
 t [label: "node --test (단위 시험)", icon: check-square, color: blue]
 d [label: "dump.mjs: 시나리오 3개 JS 결과", color: gray]
 v [label: "verify.py: Python 독립 계산 · 차이 ≤ $0.01", icon: calculator, color: green]
-x [label: "make_xlsx.py: 엑셀 생성 · 지표 4개 비교", icon: table, color: green]
+x [label: "make_xlsx.py: 엑셀 생성 · 지표 4개 비교 · Excel 실제 계산 확인", icon: table, color: green]
 n [label: "check-names.mjs: 실명 · 전화번호 0건", icon: shield, color: orange]
 c [shape: oval, label: "커밋 → 사용자 승인 → GitHub 공개", icon: github, color: black]
 

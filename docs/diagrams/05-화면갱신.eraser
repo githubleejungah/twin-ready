@@ -2,10 +2,10 @@
 title 입력이 바뀌면 — 검사 → 계산 → 두 화면
 direction right
 
-change [shape: oval, label: "입력 · 시나리오 · 메뉴 · 도우미 답 변경", color: gray]
+change [shape: oval, label: "입력 · 시나리오 · 등급 · RPO · 메뉴 · 도우미 답 변경", color: gray]
 valid [shape: diamond, label: "음수 · 100% 초과가 없나?"]
 err [shape: oval, label: "그 칸에 오류 1개 · 이전 결과 유지 (끝)", color: red]
-engine [label: "engine.js 6함수(순수 계산)", icon: cpu, color: blue]
+engine [label: "engine.js(순수 계산 · 등급 · RPO · 두 가지 위험)", icon: cpu, color: blue]
 result [shape: document, label: "결과 객체 1개", color: gray]
 views [shape: oval, label: "두 탭 · 신호등 다시 그림(1초 안)", icon: monitor, color: green]
 
