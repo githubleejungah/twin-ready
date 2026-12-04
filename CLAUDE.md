@@ -1,4 +1,4 @@
-# 작업 규칙 — peak-ready-cloud
+# 작업 규칙 — twin-ready
 
 - 무엇: '트윈 레디 — 멈추지 않는 이중화 · 몰림 대비 클라우드' 상품 사업성 시뮬레이터(정적 웹) + 검산 · 엑셀 생성 스크립트. 지원자 개인 PoC. 2판(ADR-0005).
 - 스택: HTML · CSS · 순수 JS(빌드 없음), Node 내장 시험(`node --test`), Python 3(검산 · 엑셀: openpyxl).

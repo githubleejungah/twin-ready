@@ -19,6 +19,10 @@
 - 엑셀 손익 모델 생성 · 지표 비교(`npm run xlsx`, 결과는 `out/`)
 - 실명 검사(`npm run check`)
 
+## 시연
+
+https://githubleejungah.github.io/twin-ready/
+
 ## 실행
 정적 파일입니다. `site/` 폴더를 정적 서버로 엽니다. 예: `python -m http.server 8810 --directory site`
 

@@ -1,4 +1,4 @@
-# 이어서 하기 — 트윈 레디 (저장소 이름은 공개 전에 바꿈)
+# 이어서 하기 — 트윈 레디 (GitHub: githubleejungah/twin-ready, 로컬 폴더는 peak-ready-cloud 그대로)
 마지막 갱신: 2026-12-04
 
 ## 지금 단계
