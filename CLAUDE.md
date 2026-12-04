@@ -8,4 +8,4 @@
   - 공개 파일에 지원 회사 실명 0건(ADR-0003). 실명 · 원문은 저장소 밖 지원 폴더.
   - 요구 → 설계 → 코드 순서. 명세와 코드가 어긋나면 먼저 표로 보이고 묻는다.
 - 자주 쓰는 명령
-  - `npm test` / `node tools/dump.mjs` / `python -I tools/verify.py` / `python -I tools/make_xlsx.py` / `node tools/check-names.mjs`
+  - `npm test` / `node tools/dump.mjs` / `python -I tools/verify.py` / `python tools/make_xlsx.py` / `node tools/check-names.mjs`

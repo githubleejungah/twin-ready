@@ -34,4 +34,4 @@
 
 ## 6. 시험 · 검산 · 공개
 
-`node --test` → `node tools/dump.mjs`(시나리오 3개 JS 결과) → `python -I tools/verify.py`(독립 계산, 차이 ≤ $0.01) → `python -I tools/make_xlsx.py`(엑셀 생성 · 지표 4개 비교) → `node tools/check-names.mjs`(실명 · 전화번호 0건) → 커밋 → GitHub 공개(사용자 승인 뒤).
+`node --test` → `node tools/dump.mjs`(시나리오 3개 JS 결과) → `python -I tools/verify.py`(독립 계산, 차이 ≤ $0.01) → `python tools/make_xlsx.py`(엑셀 생성 · 지표 4개 비교) → `node tools/check-names.mjs`(실명 · 전화번호 0건) → 커밋 → GitHub 공개(사용자 승인 뒤).
