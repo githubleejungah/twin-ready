@@ -1,14 +1,14 @@
-// 흐름 3. 고객 총비용 · 보안 메뉴 (docs/flows.md 3절, AC-40~46)
-title 고객 총비용 — 보장 있는 대형 CSP와 비교
+// 흐름 3. 고객 총비용 · 크레딧 메뉴 (docs/flows.md 4절, AC-40~49)
+title 고객 총비용 — 대형 CSP 다른 리전 상시 확보와 비교
 direction down
 
-sc [shape: oval, label: "시나리오 선택(티켓팅 · 라이브커머스 · 버추얼 콘서트)", icon: play, color: gray]
-three [label: "고객 3방식 월 비용: 대형 CSP 용량 확보 · 확보 없음(보장 없음) · 지원 회사 보장료", color: orange]
-save [label: "절감률 = 1 − 지원 회사 ÷ 대형 CSP 용량 확보", color: green]
-loss [label: "장애 1시간 손실 = 시간당 매출 × (1 − 이행률)", color: red]
-base [label: "기본 보안 5가지: 항상 켜짐 · 0원(크레딧과 무관)", icon: shield, color: blue]
+sc [shape: oval, label: "시나리오 선택(공공 대국민 서비스 · 대형 플랫폼 · 버추얼 아이돌 콘서트)", icon: play, color: gray]
+three [label: "고객 3방식 월 비용: 대형 CSP 상시 확보 · 확보 없음 · 지원 회사 보장료 + 초과 사용", color: orange]
+save [label: "절감률 = 1 − 지원 회사 ÷ 대형 CSP 상시 확보", color: green]
+loss [label: "장애 1시간 손실 = 시간당 손실 × (1 − 이행률), 공공은 '대국민 영향'", color: red]
+base [label: "기본 포함 0원: 기본 보안 5가지 + GitHub G1~G3", icon: shield, color: blue]
 credit [label: "크레딧 잔액 = 보장료 − 몰림 사용액", icon: credit-card, color: green]
-menu [label: "보안 강화 메뉴 7개 · 묶음 2개 선택", icon: shield-plus, color: blue]
+menu [label: "크레딧 메뉴 8개(보안 7 + G4 리허설) · 묶음 3개 선택", icon: shield-plus, color: blue]
 over [shape: oval, label: "합계 · 크레딧 초과액 표시 (끝)", color: gray]
 
 sc > three > save

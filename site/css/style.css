@@ -55,3 +55,13 @@ button.sel { background:var(--acc); color:#fff; border-color:var(--acc); }
 footer { color:var(--mut); font-size:12px; }
 @media (max-width:860px) { .signals, .cards, .inputs { grid-template-columns:repeat(2,1fr); } .flow { grid-template-columns:1fr; } }
 @media (max-width:480px) { .scenarios, .signals, .cards, .inputs, .menus { grid-template-columns:1fr; } table.calc .note { display:none; } }
+/* 2판 */
+.choices { display:grid; gap:8px; margin-top:10px; }
+.choice { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.choice .ck { font-weight:700; font-size:14px; margin-right:4px; }
+.choice .note { flex-basis:100%; margin:0; }
+.cards { grid-template-columns:repeat(3,1fr); }
+.card.bad { border-color:#c62828; background:#fff5f5; }
+.promise li, .gh li { margin:6px 0; }
+.gh .guard { color:#1b5e20; font-size:13px; }
+@media (max-width:480px) { .cards { grid-template-columns:1fr; } .choice button { flex:1 1 100%; } }

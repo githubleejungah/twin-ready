@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>피크 레디 GPU 클라우드 — 사업성 시뮬레이터</title>
+<title>트윈 레디 — 멈추지 않는 이중화 · 몰림 대비 클라우드 · 사업성 시뮬레이터</title>
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 <div class="banner">개인 PoC · 공개 자료와 가정으로 만든 계산 · 실제 요금 · 계약 아님</div>
 <header>
-  <h1>피크 레디 GPU 클라우드</h1>
-  <p>'몰리는 순간이 곧 매출'인 서비스를 위한 <b>공유 대기 GPU(한국 · 일본) + 처음부터 켜진 보안 + 크레딧으로 돌려받는 보장료</b> — 클라우드 회사 손익과 고객 총비용으로 검증합니다.</p>
+  <h1>트윈 레디 — 멈추지 않는 이중화 · 몰림 대비 클라우드</h1>
+  <p>공공기관 · 대형 플랫폼의 <b>두 번째 리전(이중화)</b>을 여러 고객이 나눠 대기하고, 같은 대기 자원을 <b>몰리는 날</b>에도 씁니다. 보안은 처음부터 켜져 있고, 보장료는 크레딧으로 돌려받습니다. 클라우드 회사 손익과 고객 총비용 두 화면으로 검증합니다.</p>
   <p id="headline" class="headline"></p>
 </header>
 <main>
   <section>
     <h2 class="sr">시나리오</h2>
     <div id="scenarios" class="scenarios"></div>
+    <div id="choices" class="choices"></div>
   </section>
   <section>
     <div id="signals" class="signals"></div>
     <p id="sigbasis" class="note"></p>
   </section>
-  <nav class="tabs"><button data-tab="company" class="sel">지원 회사 손익</button><button data-tab="customerTab">고객 총비용 · 보안 · 데이터 위치</button></nav>
+  <nav class="tabs"><button data-tab="company" class="sel">지원 회사 손익</button><button data-tab="customerTab">고객 총비용 · 보안 · 이중화 흐름</button></nav>
   <section id="company" class="panel"></section>
   <section id="customerTab" class="panel" hidden><div id="customer"></div><div id="flow"></div></section>
   <details class="inputs-box" open>
@@ -31,7 +32,7 @@
   </details>
 </main>
 <footer>
-  <p>지원 회사 = 국내 클라우드 사업자(공개본에서는 이름을 가립니다). 대형 CSP = 글로벌 대형 클라우드. 보안 단가는 지원 회사 공식 요금 페이지(2026-12-04 확인), 대형 CSP GPU 단가는 공개 가격 비교 자료. 그 밖의 값은 모두 가정입니다.</p>
+  <p>지원 회사 = 국내 클라우드 사업자(공개본에서는 이름을 가립니다). 대형 CSP = 글로벌 대형 클라우드. 지원 회사 노드 · 보안 단가는 공식 요금 페이지(2026-12-04 확인), 대형 CSP 단가는 공개 가격 비교 자료. 그 밖의 값은 모두 가정입니다.</p>
   <p>설계 문서 · 계산 식 · 검산: 저장소 <code>docs/</code> · <code>tools/verify.py</code></p>
 </footer>
 <script type="module" src="./js/app.js"></script>

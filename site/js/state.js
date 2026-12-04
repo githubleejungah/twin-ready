@@ -23,19 +23,19 @@ export function createState(cfg) {
     set(key, value) { input[key] = value; if (key === 'publicSector' && value) input.location = '국내만'; recompute(); },
     applyScenario(id) {
       const s = cfg.scenarios.find((x) => x.id === id);
-      for (const k of ['needGpus', 'peakHours', 'revenuePerHour', 'location']) input[k] = s[k]; // AC-11: 4개 값
+      for (const k of cfg.scenarioKeys) input[k] = s[k]; // AC-11: 10개 값
       input.scenario = id;
       recompute();
     },
     togglePick(id) {
-      const i = input.securityPicks.indexOf(id);
-      if (i >= 0) input.securityPicks.splice(i, 1); else input.securityPicks.push(id);
+      const i = input.picks.indexOf(id);
+      if (i >= 0) input.picks.splice(i, 1); else input.picks.push(id);
       recompute();
     },
-    applyBundle(picks) { input.securityPicks.splice(0, input.securityPicks.length, ...picks); recompute(); },
+    applyBundle(picks) { input.picks.splice(0, input.picks.length, ...picks); recompute(); },
     answer(key, value) {
       answers[key] = value;
-      if (key === 'public') { input.publicSector = value; if (value) input.location = '국내만'; } // AC-34
+      if (key === 'public') { input.publicSector = value; if (value) input.location = '국내만'; } // AC-35
       recompute();
     },
   };

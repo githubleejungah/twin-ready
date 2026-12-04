@@ -1,17 +1,18 @@
-// 흐름 2. 지원 회사 손익 계산 (docs/flows.md 2절, AC-20~28)
+// 흐름 2. 지원 회사 손익 계산 (docs/flows.md 3절, AC-20~29 · 34)
 title 지원 회사 손익 — 대기 묶음 하나가 흑자인가
 direction right
 
-in [shape: document, label: "입력: GPU 수 · 고객 수 · 단가 · 원가 비율 · 되팔기 · 보장료 · 동시 몰림", color: gray]
-cost [label: "대기 묶음 원가 = GPU × 720 × 단가 × 원가 비율", color: red]
-resale [label: "되팔기 수입 = GPU × (720 − 고객 × 몰림 시간) × 되팔림 × 단가 × 되팔기 비율", color: green]
-fee [label: "보장료 수입 = 고객 × 보장료", color: green]
-credit [label: "크레딧 원가 = 고객 × (보장료 − 몰림 사용액) × 크레딧 원가 비율", color: red]
-refund [label: "보장 반환 = 부족 비율 × 동시 몰림 × 고객 × 보장료", color: red]
+in [shape: document, label: "입력: 대기 노드 · GPU · 고객 수 · 필요량 · 등급 · RPO · 몰림 시간 · 확률", color: gray]
+cost [label: "대기 원가 = (노드 × 노드 단가 + GPU × GPU 단가) × 720 × 원가 비율", color: red]
+resale [label: "되팔기 = 12시간 등급만: 단가 합 × (720 − 고객 × 몰림 시간) × 되팔림 × 되팔기 비율", color: green]
+fee [label: "보장료 = 고객 × (노드 × $40 + GPU × $300) × 등급 배수 × RPO 배수", color: green]
+credit [label: "크레딧 원가 = 고객 × (보장료 − 몰림 사용액) × 0.7, 1시간 등급은 0", color: red]
+refund [label: "보장 반환 = 고객 × 보장료 × (겹침 × 몰림 부족 + 장애 확률 × 장애 부족)", color: red]
 profit [shape: oval, label: "월 손익", icon: dollar-sign, color: blue]
 be [label: "손익분기 고객 수(1~50, 없으면 '흑자 없음')", color: blue]
-util [label: "가동률 하한(0~100%, 넘으면 '되팔기만으로 불가')", color: blue]
-minfee [label: "최소 보장료 · 할증형 비교", color: blue]
+util [label: "가동률 하한(1시간 등급은 '상시 가동')", color: blue]
+minfee [label: "최소 보장료 배수 · 할증형 비교", color: blue]
+limit [label: "판매 배수 vs 한도 4배(넘으면 경고)", icon: alert-triangle, color: orange]
 
 in > cost
 in > resale
@@ -26,3 +27,4 @@ refund > profit
 profit > be
 profit > util
 profit > minfee
+in > limit

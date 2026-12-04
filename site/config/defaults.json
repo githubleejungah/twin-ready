@@ -1,95 +1,442 @@
 {
-  "version": "1판 2026-12-04",
+  "version": "2판 2026-12-04",
   "hours": 720,
   "input": {
-    "poolGpus": 8,
-    "customers": 4,
-    "price": 4.0,
+    "poolNodes": 48,
+    "poolGpus": 0,
+    "customers": 3,
+    "needNodes": 16,
+    "needGpus": 0,
+    "peakHours": 6,
+    "lossPerHour": null,
+    "nodePriceKrw": 264,
+    "gpuPrice": 4.0,
+    "hyperNodePrice": 0.236,
+    "hyperGpuPrice": 6.88,
     "costRatio": 0.7,
+    "creditCostRatio": 0.7,
     "resaleRatio": 0.7,
     "resaleUtil": 0.9,
-    "fee": 2000,
-    "creditCostRatio": 0.7,
+    "feeNode": 40,
+    "feeGpu": 300,
     "overlapProb": 0.1,
-    "otherRegionSpare": 4,
-    "hyperPrice": 6.88,
-    "fx": 1400,
+    "outageProb": 0.02,
     "coldFulfill": 0.5,
-    "needGpus": 8,
-    "peakHours": 4,
-    "revenuePerHour": 200000000,
+    "salesLimit": 4,
+    "spareDomNodes": 0,
+    "spareDomGpus": 0,
+    "spareJpNodes": 8,
+    "spareJpGpus": 8,
+    "fx": 1400,
+    "grade": "12h",
+    "rpo": "5",
     "location": "국내만",
-    "publicSector": false,
-    "securityPicks": []
+    "publicSector": true,
+    "lawOk": false,
+    "picks": []
   },
   "badges": {
-    "poolGpus": "가정",
-    "customers": "가정",
-    "price": "가정",
-    "costRatio": "공개 자료 역산 — 지원 회사 CFO '직접비 기준 이익률 약 30%'(2026-11 실적 발표 기사)",
-    "resaleRatio": "가정",
-    "resaleUtil": "가정",
-    "fee": "가정",
-    "creditCostRatio": "가정",
-    "overlapProb": "가정",
-    "otherRegionSpare": "가정",
-    "hyperPrice": "공개 자료 — 대형 CSP H100 8장 인스턴스 $55.04/시간 ÷ 8(가격 비교 자료, 2026)",
-    "fx": "가정",
-    "coldFulfill": "가정",
+    "poolNodes": "가정(시나리오)",
+    "poolGpus": "가정(시나리오)",
+    "customers": "가정(시나리오)",
+    "needNodes": "가정(시나리오)",
     "needGpus": "가정(시나리오)",
     "peakHours": "가정(시나리오)",
-    "revenuePerHour": "가정(시나리오)"
+    "lossPerHour": "가정(시나리오) — 비우면 공공(금액 대신 복구 기준)",
+    "nodePriceKrw": "공개 자료 — 지원 회사 일반 서버 4 vCPU · 16GB 264원/시간(공식 요금 페이지, 2026-12-04)",
+    "gpuPrice": "가정",
+    "hyperNodePrice": "공개 자료 — 대형 CSP 4 vCPU · 16GB 한국 리전 약 $0.236/시간(가격 비교 자료, 2026)",
+    "hyperGpuPrice": "공개 자료 — 대형 CSP H100 8장 인스턴스 $55.04/시간 ÷ 8(가격 비교 자료, 2026)",
+    "costRatio": "공개 자료 역산 — 지원 회사 CFO '직접비 기준 이익률 약 30%'(2026-11 실적 발표 기사)",
+    "creditCostRatio": "가정",
+    "resaleRatio": "가정",
+    "resaleUtil": "가정",
+    "feeNode": "가정",
+    "feeGpu": "가정",
+    "overlapProb": "가정",
+    "outageProb": "가정",
+    "coldFulfill": "가정",
+    "salesLimit": "가정",
+    "spareDomNodes": "가정",
+    "spareDomGpus": "가정",
+    "spareJpNodes": "가정",
+    "spareJpGpus": "가정",
+    "fx": "가정"
   },
   "labels": {
-    "poolGpus": ["대기 묶음 GPU", "장"],
-    "customers": ["공유 고객 수", "곳"],
-    "price": ["지원 회사 GPU 1장 1시간 단가", "$"],
-    "costRatio": ["원가 비율", "비율"],
-    "resaleRatio": ["평소 되팔기 단가 비율", "비율"],
-    "resaleUtil": ["평소 되팔림 비율", "비율"],
-    "fee": ["보장료(고객 1곳 · 월)", "$"],
-    "creditCostRatio": ["크레딧 사용 원가 비율", "비율"],
-    "overlapProb": ["동시 몰림 확률", "비율"],
-    "otherRegionSpare": ["다른 리전 넘겨받을 여유", "장"],
-    "hyperPrice": ["대형 CSP GPU 1장 1시간", "$"],
-    "fx": ["환율", "원/$"],
-    "coldFulfill": ["'확보 없음' 방식 보장 이행률", "비율"],
-    "needGpus": ["고객 1곳 몰림 때 필요 GPU", "장"],
-    "peakHours": ["고객 1곳 몰림 시간(월)", "시간"],
-    "revenuePerHour": ["고객 시간당 매출", "원"]
+    "poolNodes": [
+      "대기 묶음 노드(4 vCPU)",
+      "대"
+    ],
+    "poolGpus": [
+      "대기 묶음 GPU",
+      "장"
+    ],
+    "customers": [
+      "공유 고객 수",
+      "곳"
+    ],
+    "needNodes": [
+      "고객 1곳 필요 노드",
+      "대"
+    ],
+    "needGpus": [
+      "고객 1곳 필요 GPU",
+      "장"
+    ],
+    "peakHours": [
+      "고객 1곳 몰림 시간(월)",
+      "시간"
+    ],
+    "lossPerHour": [
+      "시간당 손실(비우면 공공)",
+      "원"
+    ],
+    "nodePriceKrw": [
+      "지원 회사 노드 1시간",
+      "원"
+    ],
+    "gpuPrice": [
+      "지원 회사 GPU 1장 1시간",
+      "$"
+    ],
+    "hyperNodePrice": [
+      "대형 CSP 노드 1시간",
+      "$"
+    ],
+    "hyperGpuPrice": [
+      "대형 CSP GPU 1장 1시간",
+      "$"
+    ],
+    "costRatio": [
+      "원가 비율",
+      "비율"
+    ],
+    "creditCostRatio": [
+      "크레딧 사용 원가 비율",
+      "비율"
+    ],
+    "resaleRatio": [
+      "평소 되팔기 단가 비율",
+      "비율"
+    ],
+    "resaleUtil": [
+      "평소 되팔림 비율",
+      "비율"
+    ],
+    "feeNode": [
+      "보장료 단가 · 노드 1대(월)",
+      "$"
+    ],
+    "feeGpu": [
+      "보장료 단가 · GPU 1장(월)",
+      "$"
+    ],
+    "overlapProb": [
+      "몰림 겹침 확률(월)",
+      "비율"
+    ],
+    "outageProb": [
+      "주 리전 장애 확률(월)",
+      "비율"
+    ],
+    "coldFulfill": [
+      "'확보 없음' 방식 이행률",
+      "비율"
+    ],
+    "salesLimit": [
+      "판매 한도",
+      "배"
+    ],
+    "spareDomNodes": [
+      "국내 다른 리전 여유 노드",
+      "대"
+    ],
+    "spareDomGpus": [
+      "국내 다른 리전 여유 GPU",
+      "장"
+    ],
+    "spareJpNodes": [
+      "일본 리전 여유 노드",
+      "대"
+    ],
+    "spareJpGpus": [
+      "일본 리전 여유 GPU",
+      "장"
+    ],
+    "fx": [
+      "환율",
+      "원/$"
+    ]
   },
-  "ratioKeys": ["costRatio", "resaleRatio", "resaleUtil", "creditCostRatio", "overlapProb", "coldFulfill"],
-  "scenarios": [
-    { "id": "ticket", "name": "티켓팅", "desc": "예매 오픈 1시간에 몰림 · 매크로 봇", "needGpus": 8, "peakHours": 4, "revenuePerHour": 200000000, "location": "국내만" },
-    { "id": "commerce", "name": "라이브커머스", "desc": "방송 시간대 몰림 + 결제", "needGpus": 4, "peakHours": 20, "revenuePerHour": 30000000, "location": "국내만" },
-    { "id": "vconcert", "name": "버추얼 아이돌 콘서트", "desc": "예매 + 해외 팬 결제 + AI 캐릭터 GPU", "needGpus": 8, "peakHours": 6, "revenuePerHour": 100000000, "location": "한일" }
+  "ratioKeys": [
+    "costRatio",
+    "creditCostRatio",
+    "resaleRatio",
+    "resaleUtil",
+    "overlapProb",
+    "outageProb",
+    "coldFulfill"
   ],
-  "locations": ["국내만", "한일", "일본만"],
+  "scenarios": [
+    {
+      "id": "public",
+      "name": "공공 대국민 서비스",
+      "desc": "지원금 신청 오픈 날 + 국가 데이터센터 장애",
+      "needNodes": 16,
+      "needGpus": 0,
+      "peakHours": 6,
+      "lossPerHour": null,
+      "location": "국내만",
+      "grade": "12h",
+      "customers": 3,
+      "poolNodes": 48,
+      "poolGpus": 0,
+      "publicSector": true
+    },
+    {
+      "id": "platform",
+      "name": "대형 플랫폼",
+      "desc": "이중화 의무 대상 · 데이터센터 화재",
+      "needNodes": 64,
+      "needGpus": 0,
+      "peakHours": 10,
+      "lossPerHour": 300000000,
+      "location": "국내만",
+      "grade": "1h",
+      "customers": 2,
+      "poolNodes": 128,
+      "poolGpus": 0,
+      "publicSector": false
+    },
+    {
+      "id": "vconcert",
+      "name": "버추얼 아이돌 콘서트",
+      "desc": "해외 팬 결제 + AI 캐릭터 GPU · 한일",
+      "needNodes": 8,
+      "needGpus": 8,
+      "peakHours": 6,
+      "lossPerHour": 100000000,
+      "location": "한일",
+      "grade": "12h",
+      "customers": 2,
+      "poolNodes": 16,
+      "poolGpus": 8,
+      "publicSector": false
+    }
+  ],
+  "locations": [
+    "국내만",
+    "한일",
+    "일본만"
+  ],
   "security": {
     "source": "지원 회사 공식 요금 페이지(한국 리전, VAT 별도), 2026-12-04 확인",
-    "scale": { "servers": 10, "ips": 3, "days": 30, "captchaCalls": 1000000, "keys": 20 },
-    "base": ["Basic Security", "DDoS 방어 Basic", "서버 침입 탐지 Basic", "보안 규정 점검(Security Compliance)", "보안 권고(Security Advisor)"],
+    "scale": {
+      "servers": 10,
+      "ips": 3,
+      "days": 30,
+      "captchaCalls": 1000000,
+      "keys": 20
+    },
+    "base": [
+      "Basic Security",
+      "DDoS 방어 Basic",
+      "서버 침입 탐지 Basic",
+      "보안 규정 점검(Security Compliance)",
+      "보안 권고(Security Advisor)"
+    ],
     "menu": [
-      { "id": "ddos", "name": "접속 폭주 공격 막기", "product": "DDoS Guard Managed + 월간보고서", "unit": "존 10,000원/일 · IP 1~3개 6,670원/일/개 · 월간보고서 45,000원/월", "zonePerDay": 10000, "ipPerDay": 6670, "monthlyReport": 45000 },
-      { "id": "waf", "name": "웹 공격 · 매크로 봇 막기", "product": "WEB Firewall Managed 1대(2Core/8GB)", "unit": "라이선스 230원/시간 + 운영대행 · 관제 200원/시간", "perHour": 430 },
-      { "id": "captcha", "name": "매크로 확인", "product": "CAPTCHA 100만 회", "unit": "0.1원/호출", "perCall": 0.1 },
-      { "id": "ids", "name": "서버 침입 탐지", "product": "IDS Managed", "unit": "97원/시간/인스턴스", "perHourPerServer": 97 },
-      { "id": "vaccine", "name": "악성코드 백신", "product": "Vaccine(국내 · 해외 백신 엔진 선택)", "unit": "27,000원/에이전트/월", "perServerMonth": 27000 },
-      { "id": "kms", "name": "비밀키 금고", "product": "Secure Key Manager 키 20개", "unit": "1,000원/키/월(API 2만 회/월 무료)", "perKeyMonth": 1000 },
-      { "id": "siem", "name": "통합 관제", "product": "SIEM 라이선스", "unit": "500,000원/월", "perMonth": 500000 }
+      {
+        "id": "ddos",
+        "name": "접속 폭주 공격 막기",
+        "product": "DDoS Guard Managed + 월간보고서",
+        "unit": "존 10,000원/일 · IP 1~3개 6,670원/일/개 · 월간보고서 45,000원/월",
+        "zonePerDay": 10000,
+        "ipPerDay": 6670,
+        "monthlyReport": 45000
+      },
+      {
+        "id": "waf",
+        "name": "웹 공격 · 매크로 봇 막기",
+        "product": "WEB Firewall Managed 1대(2Core/8GB)",
+        "unit": "라이선스 230원/시간 + 운영대행 · 관제 200원/시간",
+        "perHour": 430
+      },
+      {
+        "id": "captcha",
+        "name": "매크로 확인",
+        "product": "CAPTCHA 100만 회",
+        "unit": "0.1원/호출",
+        "perCall": 0.1
+      },
+      {
+        "id": "ids",
+        "name": "서버 침입 탐지",
+        "product": "IDS Managed",
+        "unit": "97원/시간/인스턴스",
+        "perHourPerServer": 97
+      },
+      {
+        "id": "vaccine",
+        "name": "악성코드 백신",
+        "product": "Vaccine(국내 · 해외 백신 엔진 선택)",
+        "unit": "27,000원/에이전트/월",
+        "perServerMonth": 27000
+      },
+      {
+        "id": "kms",
+        "name": "비밀키 금고",
+        "product": "Secure Key Manager 키 20개",
+        "unit": "1,000원/키/월(API 2만 회/월 무료)",
+        "perKeyMonth": 1000
+      },
+      {
+        "id": "siem",
+        "name": "통합 관제",
+        "product": "SIEM 라이선스",
+        "unit": "500,000원/월",
+        "perMonth": 500000
+      },
+      {
+        "id": "rehearsal",
+        "name": "이중화 리허설 자동 증빙",
+        "product": "G4 분기 1회 두 번째 리전 넘겨 보기 + 증빙 문서",
+        "unit": "분기 500,000원(가정)",
+        "perQuarter": 500000
+      }
     ],
     "bundles": [
-      { "id": "peakday", "name": "몰리는 날 대비", "picks": ["ddos", "waf", "captcha"] },
-      { "id": "watch", "name": "상시 관제", "picks": ["siem", "ids", "vaccine"] }
+      {
+        "id": "peakday",
+        "name": "몰리는 날 대비",
+        "picks": [
+          "ddos",
+          "waf",
+          "captcha"
+        ]
+      },
+      {
+        "id": "watch",
+        "name": "상시 관제",
+        "picks": [
+          "siem",
+          "ids",
+          "vaccine"
+        ]
+      },
+      {
+        "id": "audit",
+        "name": "공공 감사 대비",
+        "picks": [
+          "rehearsal",
+          "siem",
+          "kms"
+        ]
+      }
     ]
   },
   "signals": {
     "breakEvenWarnExtra": 2,
-    "utilGapPass": 0.10,
+    "utilGapPass": 0.1,
     "savingPass": 0.5,
-    "savingWarn": 0.3,
-    "fulfillPass": 0.95,
-    "fulfillWarn": 0.9
+    "savingWarn": 0.3
   },
-  "limits": { "maxCustomers": 50 }
+  "limits": {
+    "maxCustomers": 50
+  },
+  "scenarioKeys": [
+    "needNodes",
+    "needGpus",
+    "peakHours",
+    "lossPerHour",
+    "location",
+    "grade",
+    "customers",
+    "poolNodes",
+    "poolGpus",
+    "publicSector"
+  ],
+  "grades": [
+    {
+      "id": "1h",
+      "name": "1시간 복구 · 두 곳 동시 운영",
+      "mult": 2.5,
+      "alwaysOn": true,
+      "target": 1.0
+    },
+    {
+      "id": "12h",
+      "name": "12시간 복구 · 대기 운영",
+      "mult": 1.0,
+      "alwaysOn": false,
+      "target": 0.9
+    }
+  ],
+  "gradeBasis": "공공 이중화 기준: 국가 핵심 1시간 · 대국민 필수 12시간(보도 기준, 원문 확인 예정)",
+  "rpos": [
+    {
+      "id": "0",
+      "name": "0분",
+      "method": "동기 복제 — 두 곳에 동시에 써서 잃는 데이터 없음",
+      "mult": 1.5
+    },
+    {
+      "id": "5",
+      "name": "5분",
+      "method": "비동기 복제 — 최대 5분치 변경을 잃을 수 있음",
+      "mult": 1.2
+    },
+    {
+      "id": "60",
+      "name": "60분",
+      "method": "주기 백업 — 최대 1시간치 변경을 잃을 수 있음",
+      "mult": 1.0
+    }
+  ],
+  "github": [
+    {
+      "id": "G1",
+      "name": "두 곳 동시 배포",
+      "what": "main에 합치면 같은 이미지를 두 리전에 배포",
+      "guard": "서명이 맞지 않는 이미지는 배포하지 않음"
+    },
+    {
+      "id": "G2",
+      "name": "배포 길 이중화",
+      "what": "코드 저장소 자동 배포가 멈추면 지원 회사 쪽 배포 도구로 같은 이미지 배포",
+      "guard": "배포는 지원 회사 쪽에서 실행(외부 길이 막혀도 고침 가능)",
+      "risk": "코드 저장소 자동 배포 기능이 2026년 여러 차례 멈춤(2-02 약 3.5시간, 10-01 최장 9시간 34분)"
+    },
+    {
+      "id": "G3",
+      "name": "안전 배포 기본값",
+      "what": "짧은 토큰 · 이미지 취약점 검사 · 실패 시 이전 판으로",
+      "guard": "장기 키 금지 + 업로드 때 취약점 검사"
+    }
+  ],
+  "rehearsalExample": {
+    "target": "12시간",
+    "measured": "2시간 40분",
+    "ok": true,
+    "note": "가상 예시"
+  },
+  "scope": [
+    [
+      "자동으로 넘김",
+      "웹 · 대기열 · AI 추론(상태 없음)"
+    ],
+    [
+      "고객이 고른 RPO로 복제",
+      "DB"
+    ],
+    [
+      "주 리전 유지 + 대기열",
+      "결제 · 재고 원장(복구 뒤 처리)"
+    ]
+  ],
+  "promises": [
+    "지원 회사 리전끼리: 권한 · 비밀키 · 방화벽 · 로그 설정 자동 복제",
+    "대형 CSP → 지원 회사: 보안 기준선 점검표 + 이관 도구 + 리허설"
+  ]
 }

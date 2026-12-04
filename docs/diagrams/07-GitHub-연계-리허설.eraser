@@ -1,0 +1,28 @@
+// 흐름 7. GitHub 연계 · 리허설 (docs/flows.md 6절, AC-47~49)
+title GitHub 연계 — 두 곳 배포 · 배포 길 이중화 · 리허설 증빙
+direction right
+
+merge [shape: oval, label: "고객이 main에 합침", icon: git-merge, color: gray]
+scan [label: "G3 안전 배포: 짧은 토큰(장기 키 금지) · 이미지 취약점 검사 · 서명", icon: shield, color: blue]
+sig [shape: diamond, label: "서명 · 검사 통과?"]
+stop [shape: oval, label: "배포 안 함 + 알림 (끝)", color: red]
+gha [shape: diamond, label: "GitHub Actions 정상?"]
+g2 [label: "G2 배포 길 이중화: 지원 회사 쪽 배포 도구로 같은 이미지", icon: repeat, color: orange]
+g1 [label: "G1 두 곳 동시 배포: 주 리전 + 두 번째 리전", icon: copy, color: green]
+fail [shape: diamond, label: "배포 뒤 상태 확인 실패?"]
+roll [label: "이전 판으로 되돌리기", icon: rotate-ccw, color: gray]
+done [shape: oval, label: "배포 완료 (끝)", color: green]
+g4 [label: "G4 리허설(분기 1회 · 크레딧): 두 번째 리전으로 넘겨 보기", icon: clipboard, color: blue]
+proof [shape: oval, label: "증빙: 목표 · 측정 복구 시간 · 충족 여부. 실패면 원인 1줄 + 다음 분기 (끝)", color: gray]
+
+merge > scan > sig
+sig > stop: 아니오
+sig > gha: 예
+gha > g1: 예
+gha > g2: 아니오
+g2 > g1
+g1 > fail
+fail > roll: 예
+fail > done: 아니오
+roll > done
+done > g4 > proof

@@ -2,7 +2,7 @@
 title 선택 도우미 — 추천은 제안, 고르는 것은 고객
 direction down
 
-q [label: "질문 3개: 국내 공공기관? · 해외 고객 · 결제? · 한국 밖 몰림 시간대?", icon: help-circle, color: gray]
+q [label: "질문 3개: 공공기관 · 이중화 의무 대상? · 해외 고객 · 결제? · 한국 밖 몰림 시간대?", icon: help-circle, color: gray]
 all [shape: diamond, label: "3개 모두 답했나?"]
 remain [shape: oval, label: "추천 숨김 · 남은 질문 수 표시", color: gray]
 pub [shape: diamond, label: "공공기관인가?"]
